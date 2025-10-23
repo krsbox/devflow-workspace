@@ -1,0 +1,26 @@
+[project]
+name = "devflow-tracker"
+version = "0.1.0"
+description = "A central system for tracking progress and consolidating documentation across projects."
+authors = [{ name = "Gemini AI", email = "gemini@google.com" }]
+dependencies = [
+    "markdown-it-py>=2.2.0",
+    "pyyaml>=6.0.1",
+    "pydantic>=2.5.3",
+]
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+[project.scripts]
+devflow-tracker = "devflow_tracker.cli:main"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.4.4",
+    "ruff>=0.1.9",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

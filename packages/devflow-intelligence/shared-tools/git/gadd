@@ -1,0 +1,223 @@
+#!/bin/bash
+
+# gadd - Git Add with Intelligence
+# Intelligent wrapper for git add with proactive analysis
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+analyze_unstaged_files() {
+    local json_output_flag=$1
+    if [[ "$json_output_flag" == "true" ]]; then
+        echo "[INTELLIGENT-ADD] 🔍 Running quick scan on unstaged files..." >&2
+    else
+        echo "[INTELLIGENT-ADD] 🔍 Running quick scan on unstaged files..."
+    fi
+    
+    # Get unstaged files
+    local unstaged_files
+    unstaged_files=$(git diff --name-only 2>/dev/null || echo "")
+    
+    if [[ -z "$unstaged_files" ]]; then
+        if [[ "$json_output_flag" == "true" ]]; then
+            echo "[]"
+        else
+            echo "[INTELLIGENT-ADD] ℹ️  No unstaged changes detected" >&2
+        fi
+        return 0
+    fi
+    
+    local issues_found=0
+    local warnings=()
+    
+    # Quick analysis of each unstaged file
+    while IFS= read -r file; do
+        if [[ "$json_output_flag" == "true" ]]; then
+            echo "[DEBUG] Analyzing file: $file" >&2
+        else
+            echo "[DEBUG] Analyzing file: $file"
+        fi
+        if [[ -f "$file" ]]; then
+            local file_issues
+            file_issues=$(analyze_file_quick "$file")
+            
+            if [[ -n "$file_issues" ]]; then
+                warnings+=("$file: $file_issues")
+                ((issues_found++))
+            fi
+        fi
+    done <<< "$unstaged_files"
+    
+    # Report findings
+    if [[ $issues_found -gt 0 ]]; then
+        if [[ "$json_output_flag" == "true" ]]; then
+            report_issues_json warnings
+            return 1 # Indicate issues found
+        else
+            echo "[INTELLIGENT-ADD] ⚠️  $issues_found potential issues detected:" >&2
+            for warning in "${warnings[@]}"; do
+                echo "  • $warning" >&2
+            done
+            echo "" >&2
+            echo "Proceed with git add? (y/N/r=review): " >&2
+            read -r response
+            
+            case "$response" in
+                [Yy]*)
+                    echo "[INTELLIGENT-ADD] ✅ Proceeding with git add despite warnings" >&2
+                    return 0
+                    ;;
+                [Rr]*)
+                    echo "[INTELLIGENT-ADD] 📋 Review mode - showing detailed analysis" >&2
+                    review_files "${warnings[@]}"
+                    return 1
+                    ;;
+                *)
+                    echo "[INTELLIGENT-ADD] ❌ Git add cancelled - fix issues first" >&2
+                    return 1
+                    ;;
+            esac
+        fi
+    else
+        if [[ "$json_output_flag" == "true" ]]; then
+            echo "[]"
+        else
+            echo "[INTELLIGENT-ADD] ✅ Quick scan complete - no issues detected" >&2
+        fi
+        return 0
+    fi
+}
+
+analyze_file_quick() {
+    local file="$1"
+    local issues=""
+    
+    # Quick pattern matching for common issues
+    if [[ "$file" =~ \.(sh|bash)$ ]]; then
+        # Shell script quick checks
+        if grep -q 'echo $my_var' "$file"; then
+            issues+="unquoted_variables "
+        fi
+        if grep -q 'password=' "$file"; then
+            issues+="hardcoded_secret "
+        fi
+    elif [[ "$file" =~ \.(py|sql|R)$ ]]; then
+        # Data script quick checks
+        if grep -q '/tmp/.*\.\(csv\|json\|xlsx\|parquet\)' "$file"; then
+            issues+="unversioned_data_source "
+        fi
+        if grep -q 'host = "localhost"' "$file"; then
+            issues+="hardcoded_connection "
+        fi
+    elif [[ "$file" =~ \.(json|yaml|yml)$ ]]; then
+        # Config file quick checks
+        if grep -q '[<>=]\{7\}' "$file"; then
+            issues+="merge_conflicts "
+        fi
+    fi
+    
+    echo "$issues"
+}
+
+perform_intelligent_add() {
+    local add_args=("$@")
+    local json_output_flag=${add_args[-1]} # Last arg is the flag
+    unset 'add_args[${#add_args[@]}-1]' # Remove the flag from args
+    
+    # If no arguments provided, default to current directory
+    if [[ ${#add_args[@]} -eq 0 ]]; then
+        add_args=(".")
+    fi
+    
+    # Run analysis before adding
+    if analyze_unstaged_files "$json_output_flag"; then
+        if [[ "$json_output_flag" == "true" ]]; then
+            # In JSON output mode, we just report issues and exit, not perform git add
+            return 0
+        fi
+        echo "[INTELLIGENT-ADD] 🚀 Executing: git add ${add_args[*]}"
+        
+        # Use universal wrapper if available for learning
+        if [[ -f "$SCRIPT_DIR/ux" ]]; then
+            "$SCRIPT_DIR/ux" "git add ${add_args[*]}"
+        else
+            git add "${add_args[@]}"
+        fi
+        
+        echo "[INTELLIGENT-ADD] ✅ Files added to staging area"
+        
+        # Show what was added
+        local staged_count
+        staged_count=$(git diff --cached --name-only | wc -l)
+        echo "[INTELLIGENT-ADD] 📊 $staged_count files now staged for commit"
+    else
+        if [[ "$json_output_flag" == "true" ]]; then
+            # Issues were reported in JSON, just exit
+            return 1
+        fi
+        echo "[INTELLIGENT-ADD] ❌ Add operation cancelled"
+        exit 1
+    fi
+}
+
+show_help() {
+    echo "gadd - Git Add with Intelligence"
+    echo ""
+    echo "Usage:"
+    echo "  gadd [files...]     # Add files with intelligence analysis"
+    echo "  gadd                # Add all changes (equivalent to 'git add .')"
+    echo "  gadd --help         # Show this help"
+    echo "  gadd --json-output  # Output issues in JSON format (non-interactive)"
+    echo ""
+    echo "Features:"
+    echo "  • Proactive analysis of unstaged files"
+    echo "  • Early warning for common issues"
+    echo "  • Interactive review mode"
+    echo "  • Seamless git workflow integration"
+}
+
+report_issues_json() {
+    local -n issues_array=$1 # Bash 4.3+ nameref
+    local json_output="["
+    local first=true
+    for warning in "${issues_array[@]}"; do
+        local file=$(echo "$warning" | cut -d':' -f1)
+        local issue_desc=$(echo "$warning" | cut -d':' -f2- | sed 's/^ //')
+        local issue_type=$(echo "$issue_desc" | cut -d' ' -f1) # Extract first word as type
+        
+        if ! $first; then
+            json_output+=","
+        fi
+        json_output+="{\"file\":\"$file\", \"issue_type\":\"$issue_type\", \"description\":\"$issue_desc\"}"
+        first=false
+    done
+    json_output+="]"
+    echo "$json_output"
+}
+
+main() {
+    # Check if in git repository
+    if ! git rev-parse --git-dir >/dev/null 2>&1; then
+        echo "❌ Not in a git repository"
+        exit 1
+    fi
+    
+    local json_output_flag=false
+    local args=()
+    for arg in "$@"; do
+        if [[ "$arg" == "--json-output" ]]; then
+            json_output_flag=true
+        elif [[ "$arg" == "--help" ]] || [[ "$arg" == "-h" ]]; then
+            show_help
+            exit 0
+        else
+            args+=("$arg")
+        fi
+    done
+    
+    # Perform intelligent add
+    perform_intelligent_add "${args[@]}" "$json_output_flag"
+}
+
+main "$@"

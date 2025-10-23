@@ -1,0 +1,61 @@
+# GitHub Labels for DevFlow Workspace
+# Apply with: gh label sync --file .github/labels.yml
+
+# Proposal Lifecycle
+- name: "proposal"
+  color: "0052cc"
+  description: "Improvement proposal"
+
+- name: "proposal-approved"
+  color: "0e8a16"
+  description: "Proposal approved for implementation"
+
+- name: "proposal-in-progress"
+  color: "fbca04"
+  description: "Proposal currently being implemented"
+
+- name: "proposal-completed"
+  color: "28a745"
+  description: "Proposal implementation completed"
+
+- name: "needs-review"
+  color: "d93f0b"
+  description: "Requires review and feedback"
+
+- name: "blocked"
+  color: "b60205"
+  description: "Blocked by dependencies or issues"
+
+# Categories
+- name: "security"
+  color: "d73a4a"
+  description: "Security-related changes"
+
+- name: "feature"
+  color: "a2eeef"
+  description: "New feature or enhancement"
+
+- name: "bugfix"
+  color: "d876e3"
+  description: "Bug fix"
+
+- name: "refactor"
+  color: "7057ff"
+  description: "Code refactoring"
+
+- name: "documentation"
+  color: "0075ca"
+  description: "Documentation updates"
+
+# Priority
+- name: "priority-high"
+  color: "b60205"
+  description: "High priority"
+
+- name: "priority-medium"
+  color: "fbca04"
+  description: "Medium priority"
+
+- name: "priority-low"
+  color: "0e8a16"
+  description: "Low priority"

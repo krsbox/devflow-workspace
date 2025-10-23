@@ -1,0 +1,10 @@
+Here’s a concise plan to maximize code completions while minimizing chat messages:
+
+Batch Requests: Ask for larger, multi-file, or multi-function code completions in a single prompt (e.g., “Generate all CRUD endpoints for X” or “Add type hints to all functions in this module”).
+Direct Edits: Request direct file edits or refactors (“Refactor all classes in this file to use dataclasses” or “Add logging to every function in this directory”).
+Automated Scaffolding: Use code completions for boilerplate, tests, or documentation generation (“Generate docstrings for all public methods” or “Create unit tests for all utils”).
+Bulk Fixes: Request code completions for repetitive changes (“Replace all print statements with logging” or “Add error handling to all API calls”).
+Minimal Chat: Limit chat to clarifying requirements or reviewing results, not step-by-step guidance.
+Would you like to try one of these approaches now? If so, specify a bulk coding or refactoring task!
+
+

@@ -1,0 +1,111 @@
+name: AI-Assisted Contribution
+description: Submit changes that were developed with AI assistance (e.g., GitHub Copilot)
+title: "[AI] "
+labels: ["copilot-assisted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your AI-assisted contribution! Our automated analysis will help ensure quality and consistency.
+
+  - type: dropdown
+    id: ai_tools
+    attributes:
+      label: AI Tools Used
+      description: Which AI tools were used in developing this change?
+      multiple: true
+      options:
+        - GitHub Copilot
+        - Copilot Chat
+        - Other (specify in details)
+    validations:
+      required: true
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: Changes Made
+      description: Describe the changes in this PR. What does it do?
+      placeholder: |
+        Example:
+        - Added new feature X
+        - Fixed bug in Y
+        - Improved performance of Z
+    validations:
+      required: true
+
+  - type: textarea
+    id: ai_context
+    attributes:
+      label: AI Contribution Context
+      description: How was AI used in developing these changes? What parts were AI-assisted vs manual?
+      placeholder: |
+        Example:
+        - Used Copilot for initial code structure
+        - Manually refined error handling
+        - Copilot helped with test cases
+    validations:
+      required: true
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing Done
+      description: Describe the testing performed to validate these changes
+      placeholder: |
+        Example:
+        - Added unit tests for X
+        - Integration tests for Y
+        - Manual testing of Z
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security Considerations
+      description: Describe any security implications of these changes
+      placeholder: |
+        Example:
+        - No sensitive data handling
+        - Added input validation
+        - Updated dependencies
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Contribution Checklist
+      description: Please verify that your PR meets these requirements
+      options:
+        - label: I have reviewed the AI-generated code for accuracy and security
+          required: true
+        - label: Documentation has been updated appropriately
+          required: true
+        - label: Tests have been added or updated
+          required: true
+        - label: Security implications have been considered
+          required: true
+
+  - type: textarea
+    id: implements
+    attributes:
+      label: Related Proposals
+      description: If this implements a proposal, include "Implements: ID" below
+      placeholder: |
+        Example:
+        Implements: WORKFLOW-004
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ## What Happens Next?
+        1. Our AI analysis will run automatically
+        2. Results will be posted as a comment
+        3. Appropriate labels will be added
+        4. Required reviewers will be notified
+        
+        You can check the "Checks" tab to see analysis progress.

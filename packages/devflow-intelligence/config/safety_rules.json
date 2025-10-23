@@ -1,0 +1,104 @@
+{
+  "rules": [
+    {
+      "name": "no_hardcoded_passwords",
+      "pattern": "password\\s*=\\s*['\"].*['\"]",
+      "severity": "critical",
+      "category": "security",
+      "message": "Hardcoded password detected",
+      "suggestion": "Use environment variables or secure vault",
+      "file_types": [".py", ".js", ".ts", ".java"],
+      "enabled": true
+    },
+    {
+      "name": "no_hardcoded_api_keys",
+      "pattern": "(api[_-]?key|secret[_-]?key|access[_-]?token)\\s*=\\s*['\"][^'\"]+['\"]",
+      "severity": "critical",
+      "category": "security",
+      "message": "Hardcoded API key or secret detected",
+      "suggestion": "Use environment variables or secure vault",
+      "file_types": [".py", ".js", ".ts", ".java", ".go"],
+      "enabled": true
+    },
+    {
+      "name": "no_sql_injection",
+      "pattern": "execute\\(['\"].*%s.*['\"]",
+      "severity": "high",
+      "category": "security",
+      "message": "Potential SQL injection vulnerability",
+      "suggestion": "Use parameterized queries",
+      "file_types": [".py", ".java", ".php"],
+      "enabled": true
+    },
+    {
+      "name": "no_eval",
+      "pattern": "\\beval\\(",
+      "severity": "high",
+      "category": "security",
+      "message": "Use of eval() detected - security risk",
+      "suggestion": "Avoid eval(), use safer alternatives",
+      "file_types": [".py", ".js", ".ts"],
+      "enabled": true
+    },
+    {
+      "name": "no_shell_injection",
+      "pattern": "os\\.system\\(.*\\+.*\\)|subprocess\\.call\\(.*\\+.*\\)",
+      "severity": "high",
+      "category": "security",
+      "message": "Potential shell injection vulnerability",
+      "suggestion": "Use subprocess with list arguments",
+      "file_types": [".py"],
+      "enabled": true
+    },
+    {
+      "name": "no_debug_code",
+      "pattern": "\\b(debugger|console\\.log|print\\(|pdb\\.set_trace)\\b",
+      "severity": "medium",
+      "category": "quality",
+      "message": "Debug code detected",
+      "suggestion": "Remove debug statements before commit",
+      "file_types": [".py", ".js", ".ts"],
+      "enabled": true
+    },
+    {
+      "name": "no_todo_comments",
+      "pattern": "\\b(TODO|FIXME|HACK|XXX)\\b",
+      "severity": "low",
+      "category": "quality",
+      "message": "TODO/FIXME comment found",
+      "suggestion": "Create a ticket or fix the issue",
+      "file_types": [".py", ".js", ".ts", ".java", ".go"],
+      "enabled": true
+    },
+    {
+      "name": "no_bare_except",
+      "pattern": "except:\\s*$",
+      "severity": "medium",
+      "category": "quality",
+      "message": "Bare except clause detected",
+      "suggestion": "Catch specific exceptions",
+      "file_types": [".py"],
+      "enabled": true
+    },
+    {
+      "name": "require_docstrings",
+      "pattern": "^(def|class)\\s+\\w+.*:\\s*$",
+      "severity": "low",
+      "category": "documentation",
+      "message": "Missing docstring",
+      "suggestion": "Add docstring to function/class",
+      "file_types": [".py"],
+      "enabled": false
+    },
+    {
+      "name": "no_long_lines",
+      "pattern": "^.{121,}$",
+      "severity": "low",
+      "category": "style",
+      "message": "Line too long (>120 characters)",
+      "suggestion": "Break line into multiple lines",
+      "file_types": [".py", ".js", ".ts"],
+      "enabled": false
+    }
+  ]
+}

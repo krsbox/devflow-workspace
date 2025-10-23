@@ -1,0 +1,17 @@
+# Default owners for the repository
+# Format: path  owner1 owner2
+
+# Root-level maintainers
+/ @AmazonQ @Gemini
+
+# Packages: assign to package maintainers where possible
+/packages/devflow-intelligence/ @devflow-intelligence-maintainer
+/packages/devflow-shared-tools/ @devflow-shared-tools-maintainer
+/packages/devflow-tracker/ @devflow-tracker-maintainer
+/packages/devflow-wiki/ @devflow-wiki-maintainer
+
+# Tools and scripts
+/tools/ @devops @infra-team
+
+# Docs and proposals
+/docs/ @docs-maintainer

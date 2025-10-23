@@ -1,0 +1,84 @@
+name: Standard Contribution
+description: Submit changes developed without significant AI assistance
+title: "[STD] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your contribution! This template is for changes developed primarily without AI assistance.
+        If you used AI tools significantly, please use the "AI-Assisted Contribution" template instead.
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: Changes Made
+      description: Describe the changes in this PR. What does it do?
+      placeholder: |
+        Example:
+        - Added new feature X
+        - Fixed bug in Y
+        - Improved performance of Z
+    validations:
+      required: true
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing Done
+      description: Describe the testing performed to validate these changes
+      placeholder: |
+        Example:
+        - Added unit tests for X
+        - Integration tests for Y
+        - Manual testing of Z
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security Considerations
+      description: Describe any security implications of these changes
+      placeholder: |
+        Example:
+        - No sensitive data handling
+        - Added input validation
+        - Updated dependencies
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Contribution Checklist
+      description: Please verify that your PR meets these requirements
+      options:
+        - label: Code has been reviewed for quality and security
+          required: true
+        - label: Documentation has been updated appropriately
+          required: true
+        - label: Tests have been added or updated
+          required: true
+        - label: Security implications have been considered
+          required: true
+
+  - type: textarea
+    id: implements
+    attributes:
+      label: Related Proposals
+      description: If this implements a proposal, include "Implements: ID" below
+      placeholder: |
+        Example:
+        Implements: WORKFLOW-004
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ## What Happens Next?
+        1. Our standard checks will run automatically
+        2. Results will be posted as a comment
+        3. Required reviewers will be notified
+        
+        You can check the "Checks" tab to see analysis progress.

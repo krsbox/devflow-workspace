@@ -1,0 +1,121 @@
+{
+  "reviews": [
+    {
+      "status": "failure",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0.0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T00:55:16.162825"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 10,
+      "cost_estimate": 0.0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T01:09:33.075579"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 10,
+      "cost_estimate": 0.002,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T01:16:55.366666"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 10,
+      "cost_estimate": 0.01,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T01:25:45.607997"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T02:03:29.547898"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T02:09:54.625294"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T02:22:10.150172"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T02:29:11.222357"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T02:43:45.890313"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T02:55:33.053995"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T08:04:03.735391"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T08:23:41.206288"
+    },
+    {
+      "status": "success",
+      "files_reviewed": 10,
+      "findings_count": 0,
+      "api_calls": 0,
+      "cost_estimate": 0,
+      "severity_breakdown": {},
+      "timestamp": "2025-10-19T08:46:22.661460"
+    }
+  ]
+}

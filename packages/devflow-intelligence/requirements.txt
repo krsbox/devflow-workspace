@@ -1,0 +1,6 @@
+# DevFlow Intelligence - Core Dependencies
+# Step 2: Knowledge Base System
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0

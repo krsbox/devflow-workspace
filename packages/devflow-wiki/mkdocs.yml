@@ -1,0 +1,250 @@
+# DevFlow Intelligence Wiki Configuration
+
+site_name: DevFlow Intelligence Documentation
+site_url: https://docs.devflow.dev
+site_description: AI-powered development automation platform with self-learning capabilities
+site_author: DevFlow Team
+
+# Repository
+repo_name: devflow/devflow-intelligence
+repo_url: https://github.com/devflow/devflow-intelligence
+edit_uri: edit/main/docs/
+
+# Copyright
+copyright: Copyright &copy; 2025 DevFlow Team
+
+# Theme Configuration
+theme:
+  name: material
+  language: en
+  
+  # Color Palette
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  
+  # Features
+  features:
+    - navigation.instant        # Instant loading
+    - navigation.tracking       # URL tracking
+    - navigation.tabs           # Top-level tabs
+    - navigation.tabs.sticky    # Sticky tabs
+    - navigation.sections       # Section navigation
+    - navigation.expand         # Expand sections
+    - navigation.indexes        # Section index pages
+    - navigation.top            # Back to top button
+    - search.suggest            # Search suggestions
+    - search.highlight          # Search highlighting
+    - search.share              # Share search results
+    - header.autohide           # Auto-hide header
+    - content.code.copy         # Copy code button
+    - content.code.annotate     # Code annotations
+    - content.tabs.link         # Link content tabs
+  
+  # Icons
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/brain
+  
+  # Favicon
+  favicon: assets/favicon.png
+  
+  # Custom CSS/JS
+  extra_css:
+    - stylesheets/extra.css
+  extra_javascript:
+    - javascripts/extra.js
+
+# Plugins
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-\.]+'
+      prebuild_index: true
+  
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: timeago
+  
+  - minify:
+      minify_html: true
+      minify_js: true
+      minify_css: true
+  
+  - mermaid2:
+      version: 10.0.0
+
+# Extensions
+markdown_extensions:
+  # Python Markdown
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  
+  # Python Markdown Extensions
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:materialx.emoji.twemoji
+      emoji_generator: !!python/name:materialx.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+# Extra Configuration
+extra:
+  # Version
+  version:
+    provider: mike
+    default: latest
+  
+  # Social Links
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/devflow/devflow-intelligence
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/devflow
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/company/devflow
+  
+  # Analytics
+  analytics:
+    provider: google
+    property: G-XXXXXXXXXX
+  
+  # Consent
+  consent:
+    title: Cookie consent
+    description: >-
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+
+# Navigation Structure
+nav:
+  - Home: index.md
+  
+  - Getting Started:
+    - getting-started/index.md
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quick-start.md
+    - Configuration: getting-started/configuration.md
+    - First Project: getting-started/first-project.md
+  
+  - Core Concepts:
+    - core-concepts/index.md
+    - Progressive Build: core-concepts/progressive-build.md
+    - Confidence Scoring: core-concepts/confidence-scoring.md
+    - Safety Checks: core-concepts/safety-checks.md
+    - Learning System: core-concepts/learning-system.md
+    - Architecture: core-concepts/architecture.md
+  
+  - Components:
+    - components/index.md
+    - Safety Checker: components/safety-checker.md
+    - Preflight Checker: components/preflight-checker.md
+    - Knowledge Base: components/knowledge-base.md
+    - Learner: components/learner.md
+    - Smart Git Add: components/smart-git-add.md
+    - Safe Merger: components/safe-merger.md
+    - Workflow Engine: components/workflow-engine.md
+  
+  - User Guides:
+    - guides/index.md
+    - Creating Validators: guides/creating-validators.md
+    - Adding Safety Rules: guides/adding-safety-rules.md
+    - Integrating Learning: guides/integrating-learning.md
+    - Workflow Automation: guides/workflow-automation.md
+    - Extending the System: guides/extending-system.md
+  
+  - API Reference:
+    - api-reference/index.md
+    - Safety Checks API: api-reference/safety-checks-api.md
+    - Preflight API: api-reference/preflight-api.md
+    - Knowledge Base API: api-reference/knowledge-base-api.md
+    - Learner API: api-reference/learner-api.md
+    - Git Integration API: api-reference/git-integration-api.md
+  
+  - Tutorials:
+    - tutorials/index.md
+    - Building Custom Validator: tutorials/building-custom-validator.md
+    - Creating Workflow: tutorials/creating-workflow.md
+    - Implementing Learning: tutorials/implementing-learning.md
+    - Advanced Integration: tutorials/advanced-integration.md
+  
+  - Reference:
+    - reference/index.md
+    - Configuration Options: reference/configuration-options.md
+    - Safety Rules: reference/safety-rules.md
+    - CLI Commands: reference/cli-commands.md
+    - Environment Variables: reference/environment-variables.md
+  
+  - Best Practices:
+    - best-practices/index.md
+    - Code Quality: best-practices/code-quality.md
+    - Testing: best-practices/testing.md
+    - Security: best-practices/security.md
+    - Performance: best-practices/performance.md
+  
+  - Troubleshooting:
+    - troubleshooting/index.md
+    - Common Issues: troubleshooting/common-issues.md
+    - Error Messages: troubleshooting/error-messages.md
+    - Debugging: troubleshooting/debugging.md
+    - FAQ: troubleshooting/faq.md
+  
+  - Contributing:
+    - contributing/index.md
+    - Guidelines: contributing/guidelines.md
+    - Code Style: contributing/code-style.md
+    - Testing Guide: contributing/testing-guide.md
+    - Documentation: contributing/documentation.md
+  
+  - About:
+    - about/index.md
+    - Changelog: about/changelog.md
+    - Roadmap: about/roadmap.md
+    - Team: about/team.md
+    - License: about/license.md

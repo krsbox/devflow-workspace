@@ -1,0 +1,65 @@
+# Advanced DevFlow Workspace Commands
+# Extended functionality for power users
+
+.PHONY: benchmark security analytics setup-dev docker-build
+
+# Performance and Analytics
+benchmark:
+	@echo "$(BLUE)Running Performance Benchmarks$(NC)"
+	uv run python -m pytest --benchmark-only --benchmark-sort=mean
+
+analytics:
+	@echo "$(BLUE)Generating Workspace Analytics$(NC)"
+	python scripts/workspace_analytics.py
+
+complexity:
+	@echo "$(BLUE)Analyzing Code Complexity$(NC)"
+	uv run radon cc packages/ tools/ --show-complexity
+
+# Security
+security-scan:
+	@echo "$(BLUE)Running Security Scans$(NC)"
+	uv run bandit -r packages/ tools/
+	uv run safety check
+
+# Developer Experience
+setup-dev:
+	@echo "$(BLUE)Setting up Developer Environment$(NC)"
+	python scripts/dev_setup.py
+
+onboard:
+	@echo "$(BLUE)New Developer Onboarding$(NC)"
+	@echo "Welcome to DevFlow! Running setup..."
+	make setup-dev
+	@echo "$(GREEN)Ready to code! Try: make help$(NC)"
+
+# Docker Support
+docker-build:
+	@echo "$(BLUE)Building Docker Images$(NC)"
+	docker build -t devflow-workspace .
+
+docker-dev:
+	@echo "$(BLUE)Starting Development Container$(NC)"
+	docker run -it -v $(PWD):/workspace devflow-workspace
+
+# Advanced Testing
+test-integration:
+	@echo "$(BLUE)Running Integration Tests$(NC)"
+	uv run python -m pytest tests/integration/ -v
+
+test-performance:
+	@echo "$(BLUE)Running Performance Tests$(NC)"
+	uv run python -m pytest tests/performance/ --benchmark-only
+
+# Maintenance
+update-deps:
+	@echo "$(BLUE)Updating All Dependencies$(NC)"
+	uv sync --upgrade
+	uv run pre-commit autoupdate
+
+clean-deep:
+	@echo "$(BLUE)Deep Cleaning Workspace$(NC)"
+	find . -type d -name "__pycache__" -exec rm -rf {} +
+	find . -type d -name ".pytest_cache" -exec rm -rf {} +
+	find . -type d -name ".mypy_cache" -exec rm -rf {} +
+	find . -type d -name ".ruff_cache" -exec rm -rf {} +

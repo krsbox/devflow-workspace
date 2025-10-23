@@ -1,0 +1,96 @@
+# DevFlow Workspace - Global .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Type Checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Linting
+.ruff_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Documentation
+packages/devflow-wiki/site/
+docs/_build/
+docs/.doctrees/
+
+# Logs
+*.log
+logs/
+
+# Data & Cache
+*.db
+*.sqlite
+*.sqlite3
+.review_cache/
+data/
+*.cache
+
+# Build artifacts
+*.whl
+*.tar.gz
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment
+.env.local
+.env.*.local
+
+# UV lock files (keep in version control)
+# uv.lock
+
+# Package lock files
+package-lock.json
+yarn.lock

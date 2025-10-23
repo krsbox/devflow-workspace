@@ -1,0 +1,212 @@
+{
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/test_toolkit_integration.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:00:14.071400",
+    "content_hash": "b9e2b2383c6cb438b889c4b3aee641310ef53c4c18fc2e53b4a3b6e714b0fefe",
+    "git_hash": "b7df145da8ac9d301b3966d91864b2e1fb5c4c88"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/examples/kb_demo.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:00:38.043717",
+    "content_hash": "a537772e933835c03505f84c788cd753f999f230efbd01c3b432b2628fc594c8",
+    "git_hash": "e004cd170a3c4fa1394582555ef21221325e1f5c"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/scripts/code_review_toolkit_wrapper.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:01:33.777958",
+    "content_hash": "3c7cf94872ee3654effbafd145a8acb3aadf626c68e5f2a48b5fc2a93ec82746",
+    "git_hash": "06784f6e42eef8bc683a5697801d967137a9c970"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/scripts/error_learner_migrator.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:02:10.850734",
+    "content_hash": "9fc2a85fd438971d2238b830e62d98c685eb0aad03fca208193ca7b6a141dd57",
+    "git_hash": "ae1c8778f07ddde2df689b8359a24378ba940267"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/scripts/extract_ignore_knowledge.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:02:38.426234",
+    "content_hash": "9fa0cc58b3288eb512ddca87f50012bd984a3ca2d237fd7ea2af49845ce2033c",
+    "git_hash": "4bea16518f12518d02b646a2cc305fc89eee01ad"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/scripts/gadd_wrapper.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:03:08.614210",
+    "content_hash": "67b7c197a9602c3bc8952915e34ed2a1fadf571a3c312758d6e16677ceadc4f5",
+    "git_hash": "5dd61a98e0c577340149ef74ec55714268724545"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/scripts/populate_kb_with_patterns.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:03:40.601437",
+    "content_hash": "b28bd4e94cbe79c9f5890c40b05f2fa2a29ab0787097230b6a72f637eb64e8db",
+    "git_hash": "1bf9423fa67bb25c9bd9346fb32fd86f58212e4f"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/tests/conftest.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:04:44.737735",
+    "content_hash": "70c47ac6cb12535778593e3e040bd3af57e19620fd0c364eaaad4f0f63fb3d5b",
+    "git_hash": "4fee3eb955a849ba00db4b13093d4df3eba4b262"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/data/test_gadd_repo_in_workspace/test.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:05:13.044194",
+    "content_hash": "b003d973c3e8da1e63607e470b2ff3b14af83ddc986e4aa2126a31d4c50a7009",
+    "git_hash": "983b851847da91a985cb0509fa1c7a0cc5a48c21"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/lib/validators/preflight.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:06:37.894110",
+    "content_hash": "f378a59cb803152fa6d86dcd4ef0b5f9692d0936a77f01f2d17212fbd212fc0c",
+    "git_hash": "180c44a11d373a398c338132213aa949e72fff73"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/shared-tools/analysis/error_learner.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:07:29.314195",
+    "content_hash": "eea42e60699f24988d9e45d7d6775c7fe24a92c482d4a07572e37243a2c2f63b",
+    "git_hash": "285ecacce4ef43404512bca3f5055c0b02d0d0b9"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/analysis/duplication_detector.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:07:59.372877",
+    "content_hash": "7e7eefbd649178cc511e2f4dce206234eec8fb71ba8492bfdaea30e09ccadf8c",
+    "git_hash": "85ad281c0e2aa11ed544a632cb59c31451b32d13"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/automation/backup_system.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:08:28.045605",
+    "content_hash": "80c194605c3a7e261ef1708853a0c965d7907576553b1ca4a64464fc2e357734",
+    "git_hash": "b70d8a675e888e4c5bf2c71cdf9eb92870ea82d5"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/automation/health_monitor.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:08:58.006084",
+    "content_hash": "928af817e335fef04850df8d114f2927d8ccdc6907ee48a0521d99cb23dcda01",
+    "git_hash": "49bf25e88fd77dc257e0c4f30bd7a2983509cf8c"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/automation/task_manager.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:09:25.456010",
+    "content_hash": "d8febd26e6832388a56f8945de43b4c8970967ac1b157fefd9cba04107da0738",
+    "git_hash": "acd90986235c3fa797cbc688107b6301f6b2b287"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/automation/test_generator.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:10:14.014558",
+    "content_hash": "9f2ec3be0342200a43b09211c1896750e3960fe59bf8f991f2f256f34c49786e",
+    "git_hash": "cf75142de9d36b35d60eaf42117173ebcf0f3069"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/automation/workflow_engine.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:10:47.635869",
+    "content_hash": "c79614d415086b3bddae8e4e2bfc0873b028c811df2c7ae92ed6952ce7d4d26f",
+    "git_hash": "f0805da6091b4f35282e05c84a5bc83fa64ebfbc"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/cli/interactive.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:11:44.056904",
+    "content_hash": "7b1c189f8f4c88660b412c7cf107337815d637aab0fd88fda7e70a3e2a83d9f3",
+    "git_hash": "a704c47243bf4a527ec1cb83a41093952f6eafab"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/cli/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:12:08.620044",
+    "content_hash": "2574fbf7bc4ac5c5116f7ef3a1f3d42d1e86c6edcde58ba00cfcad2f85e86481",
+    "git_hash": "76063800a7a7537a856aa66ac70e6ef118ffd948"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/core/config.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:12:46.859941",
+    "content_hash": "82123f0a34f3a12745d040f58e5f4a3fd8e532d2b5be0ff026c68a2663e0e0e6",
+    "git_hash": "c69ba8f67451082020359a92c8178d946003e820"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/core/input_validator.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:13:15.032550",
+    "content_hash": "e7385df7c7452a7044ae722f75ec0c5ba1948c00b1fdbb916468d26cfab4c06f",
+    "git_hash": "77bfbf2d9a1edde07d6a31cb33affc39d677f7d7"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/core/plugin_system.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:13:44.433562",
+    "content_hash": "0cfe39139d41973e9558ece33535a29c797e8caabd5063d8e2c3f3974b729ba1",
+    "git_hash": "49a2a2d9dbfa741d2ff209c985794beca6307ce7"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/core/safe_subprocess.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:14:12.540290",
+    "content_hash": "0f9e4f22b9ca09ae9e128b6dd3f0d7af27cfb9bfbbc8e5909d22f2e50d2c1f7a",
+    "git_hash": "2b5984016dd6a70d0d94a0979cd54e5dad6f59b4"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/core/secret_manager.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:14:57.633959",
+    "content_hash": "2f7f85832e525b3a8a82c193ab9dc5b6cc603708413c9780cfc4609ad8f49773",
+    "git_hash": "45120f4cd0f71990e3e8c7ae342500f29cb23d5a"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/core/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:15:18.941385",
+    "content_hash": "2cb77eb91f406e28d2f5b1771bdfb5b82d2dfab4cd233f2c01e4dbd7b1ab7092",
+    "git_hash": "6745f10492c259c4c4968d6f0b194697fc21350b"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/intelligence/code_generator.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:16:15.281038",
+    "content_hash": "541e35ab4f7e145e79b3c2358ddd3d5abf4b9ea06fb9bd3faeee23acde67f561",
+    "git_hash": "d60846e47f4a85f91a630ca19e55b1f0914cc53f"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/intelligence/self_improvement.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:16:44.171127",
+    "content_hash": "fce2eb67f45ce84b614e99079a35a27e748167d82ad083317b533de5fc53dc0f",
+    "git_hash": "d2c7d3fafdec489a51beda94a2b8afd91e967577"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/devflow_intelligence/knowledge_base/knowledge_base.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:17:41.085023",
+    "content_hash": "8ebb2dfcf75b3e9434f69d07cb5c8079348a2bcb4e8afc6e8b66940928d1f095",
+    "git_hash": "6e48d56cf952d551b91410f1429e344ed80284f6"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/devflow_intelligence/tracker/progress_tracker.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:18:13.683545",
+    "content_hash": "1e6a07db4874b0df53e15dcdd167d09cd92cab836b39dc1e24df4619ded47181",
+    "git_hash": "38972cce2a814f9c6688baf67746ff15d82aa072"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/integrations/git/safe_merge.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:18:54.512318",
+    "content_hash": "bdbf7f2e1063622200741757ff365ec4709115a3c94422dcb5302543599c36d3",
+    "git_hash": "10975879486325317d8b4195c143227c78fc7c70"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/tests/unit/test_pattern_recognition.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:19:46.448110",
+    "content_hash": "bb2eea124e856ea069675254cec9d48094a02bdb9b2772fd6c0369ea35674933",
+    "git_hash": "d8c6141983bbf1ff30b24fc64effc275074dc36d"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/tests/unit/test_safety_checks.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:20:14.706917",
+    "content_hash": "eca0a1c116064eec6447c7467c1bdf830a200b1ca205748f078ed1ade2cc12ea",
+    "git_hash": "0c62a90235cffc3ab5f8cbee7851b130af8abf7c"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/tests/unit/test_workflow_engine.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:20:43.755957",
+    "content_hash": "3294fb1c71d93665930f377e6f329082cb0bd622565087723733c7e9bd3bec5e",
+    "git_hash": "50995c237a5a99715aa377f8e8ce744ef392f36f"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/lib/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:01:02.721211",
+    "content_hash": "809389dcf8cd2f023522e52b3feaca4c758289a75f36676d536d0ecd70580bce",
+    "git_hash": "335cd8d6dd4de2fa016904161cecc7f94b66f4d9"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:04:05.416217",
+    "content_hash": "4446ae5ae65eede5db3dedbc54bae58f15a80900dca6318972aad81f5c9a872d",
+    "git_hash": "8a3b9d9d1a7523681578075a7389d5ad48a0646a"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/lib/learning/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:05:46.499450",
+    "content_hash": "d5b1890638905754e3ef50aa2b21858dd84f7659d6c1daf8c5134d59ea1175ff",
+    "git_hash": "bb3091fe71ba80f1d781d8e4bc349edff5e28d03"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/lib/utils/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:06:06.975308",
+    "content_hash": "7f5c73b8e59d0bdda6e7e3e07ccabfc202fae783b48926cd6b723f3792a1cf56",
+    "git_hash": "6256abed31c079fc3839982ff6f25dd97917992b"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/lib/validators/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:07:02.906260",
+    "content_hash": "9e90c1d553d2ed90fcf363cbc4cf4d460ae74378cd6df8faec7db26f52619ef4",
+    "git_hash": "42c09043a5bbbdfc95db18bfd16eb4cfcabf91ee"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/automation/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:11:14.352325",
+    "content_hash": "1e55eba4aa55e1b52f05c777ecc2b8838c0d8abdf687bebf168db026cc21c1ac",
+    "git_hash": "ae4ba33f1a3b25c91b1a45d6882e88b6688a647b"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/integrations/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:15:41.527070",
+    "content_hash": "758e224181de5276cb796d262e209d8b5e810d18188252064ffa99b18a3bedca",
+    "git_hash": "8dbdbb90342da3841b2eb38de4812fee4214bffa"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/intelligence/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:17:08.498488",
+    "content_hash": "693400123a59e68cb00fb9ce4be1707f319d383a214337560c25efb12a0d88eb",
+    "git_hash": "8657e11141c840b9e035e7819b282221d713f2e9"
+  },
+  "/media/sunil-kr/storage/workspace/packages/devflow-intelligence/src/integrations/git/__init__.py": {
+    "last_reviewed_timestamp": "2025-10-20T16:19:16.827947",
+    "content_hash": "b44c05d49ba26dd53daf591b8db706d271cc5364975eb2d58fac8fb743d58877",
+    "git_hash": "506b2e8d3ef5c8a5ecc5ff6fdae2a68e3e7f72be"
+  }
+}
