@@ -1,53 +1,39 @@
-# DevFlow Workspace - Global .gitignore
+# DevFlow Workspace - Collaboration-focused .gitignore
 
-# Python
+# Python Runtime
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+
+# Build & Distribution
 build/
-develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
 *.egg
-MANIFEST
+*.whl
 
 # Virtual Environments
 .venv/
 venv/
 ENV/
 env/
-.env
 
-# Testing
+# Environment Files
+.env
+.env.local
+.env.*.local
+
+# Testing & Coverage
 .pytest_cache/
 .coverage
-.coverage.*
 htmlcov/
 .tox/
 .nox/
-coverage.xml
-*.cover
-.hypothesis/
 
-# Type Checking
+# Type Checking & Linting
 .mypy_cache/
-.dmypy.json
-dmypy.json
-.pyre/
-.pytype/
-
-# Linting
 .ruff_cache/
 
 # IDEs
@@ -58,46 +44,38 @@ dmypy.json
 *~
 .DS_Store
 
-# Documentation
-packages/devflow-wiki/site/
-docs/_build/
-docs/.doctrees/
-
-# Logs
-*.log
-logs/
-
-# Data & Cache
-*.db
-*.sqlite
-*.sqlite3
-.review_cache/
+# Large Data Files (exclude from collaboration)
 data/
+*.db
+*.sqlite*
+.review_cache/
 *.cache
 
-# Build artifacts
-*.whl
-*.tar.gz
+# Large Documentation (PDFs > 1MB)
+docs/historical/*.pdf
 
-# Temporary files
+# Generated Knowledge Files
+data/repo_knowledgebase.json
+data/git_knowledgebase.json
+data/gemini_responses.json
+data/knowledge.db
+
+# Temporary & Log Files
 tmp/
 temp/
 *.tmp
+*.log
+logs/
 
-# Environment
-.env.local
-.env.*.local
+# Build Artifacts
+packages/devflow-wiki/site/
 
-# UV lock files (keep in version control)
-# uv.lock
-
-# Package lock files
-package-lock.json
-yarn.lock
-
-# Large data files
-data/
-.venv/
-*.db
-*.json
-*.lock
+# Keep Essential Files for Collaboration:
+# - pyproject.toml (dependencies)
+# - uv.lock (exact versions)
+# - README.md (documentation)
+# - CONTRIBUTING.md (workflow)
+# - Makefile (commands)
+# - .github/ (CI/CD)
+# - docs/ (except large PDFs)
+# - packages/ source code
