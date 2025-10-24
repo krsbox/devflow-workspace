@@ -94,3 +94,10 @@ temp/
 # Package lock files
 package-lock.json
 yarn.lock
+
+# Large data files
+data/
+.venv/
+*.db
+*.json
+*.lock
