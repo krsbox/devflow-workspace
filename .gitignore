@@ -66,9 +66,19 @@ temp/
 *.tmp
 *.log
 logs/
+*_backup
+docs/historical/
 
 # Build Artifacts
 packages/devflow-wiki/site/
+
+# AI Assistant Directories
+.amazonq/
+.gemini/
+
+# Archive & Temporary
+archive/
+tmp/
 
 # Keep Essential Files for Collaboration:
 # - pyproject.toml (dependencies)
