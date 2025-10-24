@@ -1,71 +1,39 @@
-# Copilot Instructions for AI Coding Agents
+## Copilot instructions (concise)
 
-## Big Picture Architecture
-- The workspace is organized into multiple packages under `project/packages/`, each serving a distinct role in the DevFlow Intelligence ecosystem (e.g., `devflow-intelligence`, `devflow-shared-tools`, `devflow-tracker`, `devflow-wiki`).
-- Central themes: AI-powered development workflows, automation, code review, and documentation consolidation.
-- Key data and documentation live in `project/data/` and `project/docs/`.
-- Most automation and orchestration logic is Python-based, with supporting Bash scripts for health checks and workflow automation.
+Summary: be productive quickly in this Python monorepo. Focus on the `packages/`, `tools/`, `scripts/`, `docs/`, and `data/` folders. Most runtime and automation code is Python with helper bash scripts.
 
-## Developer Workflows
-- **Build & Install**: Use `Makefile` or activate Python virtual environments and install with `uv pip install -e .` (see package READMEs).
-- **Testing**: Run test scripts (e.g., `test_toolkit_integration.py`) or use `run_all_tests.sh` in `project/scripts/`.
-- **Health Checks**: Execute `health_check.sh` from `devflow-shared-tools/automation/` for system diagnostics.
-- **Code Review**: Use the Code Review Toolkit (`code_review_toolkit.py`) with custom rules (see `custom_rules.json`). Example:
-  ```python
-  engine = CustomRuleEngine(rules_file="my_rules.json")
-  findings = engine.review_directory("src/")
-  ```
-- **Git Automation**: Use custom scripts like `gadd` for advanced git operations (see `devflow-shared-tools/git/`).
+Quick architecture pointers
+- Monorepo layout: top-level `packages/` contains the primary packages (e.g. `devflow-intelligence`, `devflow-shared-tools`, `devflow-tracker`, `devflow-wiki`).
+- `tools/` holds shared tooling (notably `tools/code-review-toolkit`).
+- `scripts/` contains automation and orchestration (e.g. `run_all_tests.sh`, `devflow_cli.py`, `repo_knowledgebase.py`).
+- `data/` stores JSON knowledgebases used for cross-component communication (e.g. `repo_knowledgebase.json`, `version_registry.json`).
 
-## Project-Specific Conventions
-- Documentation is extensive and versioned; always update relevant `README.md` and summary files when making changes.
-- Data flows and knowledge bases are managed in JSON files under `project/data/`.
-- Python modules may use dynamic imports and custom rule engines for extensibility.
-- Bash scripts are used for automation and monitoring; prefer these over manual steps when available.
+Essential workflows & commands
+- Use the repository Makefile for common tasks. Useful targets (see `Makefile`): `make install-dev`, `make test`, `make lint`, `make format`, `make security-scan`.
+- Run the integrated test runner: `bash scripts/run_all_tests.sh` (also see `tests/` for unit tests).
+- Health checks: `bash packages/devflow-shared-tools/automation/health_check.sh`.
+- Install a package in editable mode inside a venv (example):
+  - cd into package, activate `.venv` and run `python -m pip install -e .` (package READMEs show package-specific steps).
 
-## Integration Points & Dependencies
-- External dependencies are managed via `requirements.txt` and `pyproject.toml` in each package.
-- Cross-component communication is typically via shared data files or orchestrator scripts.
-- Refer to `docs/IMPROVEMENTS.md`, `docs/DEPENDENCY_STRATEGY.md`, and package-level `README.md` for integration details.
+Project-specific conventions (do not assume defaults)
+- Improvement proposals live in `docs/improvements/` using `TEMPLATE.md`. Approved proposals are tracked in `docs/IMPROVEMENTS.md` and archived rows in `docs/history.json`.
+- Completed proposals are marked by renaming to `.deprecated.md` (lazy cleanup), and discussions are recorded in `docs/sent_communications.md`.
+- Code review is centralized: use `tools/code-review-toolkit` and its `CustomRuleEngine` (example usage in docs/tests). Prefer rule-driven reviews over ad-hoc checks.
+- Cross-component integration often uses shared JSON artifacts in `project/data/` and orchestrator scripts under `scripts/` — look for read/write access to those files when changing behavior.
 
-## Key Files & Directories
-- `project/packages/devflow-intelligence/` — Core AI orchestration logic
-- `project/packages/devflow-shared-tools/` — Automation, code review, git tools
-- `project/packages/devflow-tracker/` — Progress tracking and documentation
-- `project/data/` — Knowledge bases and workflow data
-- `project/scripts/` — CLI tools and automation scripts
-- `project/docs/` — Architecture, improvements, and historical context
+Key files to consult when making changes
+- `packages/devflow-intelligence/` — core orchestration and AI logic
+- `packages/devflow-shared-tools/automation/` — health checks and CI helpers
+- `tools/code-review-toolkit/` — rule engine and review helpers
+- `scripts/` — automation scripts and test runners (search `run_all_tests` / `devflow_cli`)
+- `docs/IMPROVEMENTS.md`, `CONTRIBUTING.md`, `docs/templates/INVITATION.md` — collaboration process
 
-## Collaborative Workflow Integration
+Quality & environment
+- Supported Python versions: 3.10–3.12. Quality tooling used: `black`, `ruff`, `mypy`, `bandit`, `safety` (check package pyproject/requirements and Makefile targets).
 
-### ✅ Completed Actions:
-1. **Created invitation document**: `docs/invitations/copilot-workflow-discussion.md`
-   - Structured discussion about collaborative workflow
-   - References key documentation (CONTRIBUTING.md, AGENTS.md)
-   - Outlines specific discussion points
+Behavioral guidance for editing
+- Update package `README.md` and the relevant `docs/` entry when changing features or public APIs.
+- Prefer small, focused PRs that update `docs/improvements/` when proposing cross-cutting changes.
+- When altering data schemas under `data/`, add a migration note in `docs/` and update any scripts that read/write those files.
 
-2. **Logged communication**: Updated `docs/sent_communications.md`
-   - Added entry for the Copilot invitation
-   - Maintained chronological order
-
-### 📋 Next Steps:
-- Review the collaborative workflow invitation in `docs/invitations/copilot-workflow-discussion.md`
-- Follow the established improvement proposal process documented in `CONTRIBUTING.md`
-- Provide feedback on workflow integration and best practices
-- Document any outcomes following the established workflow process
-
-## Example: Running a Health Check
-```bash
-cd project/packages/devflow-shared-tools/automation
-bash health_check.sh
-```
-
-## Example: Installing a Package
-```bash
-cd project/packages/devflow-tracker
-source .venv/bin/activate
-uv pip install -e .
-```
-
----
-For further details, consult the relevant `README.md` and summary files in each package and the main `project/docs/` directory.
+If anything here is unclear or you want a different focus (CI config, more examples, or expanded code-review snippets), tell me which section to expand and I will iterate.
