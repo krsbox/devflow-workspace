@@ -1,0 +1,58 @@
+name: Archive all repositories
+
+on:
+  workflow_dispatch:
+    inputs:
+      do_archive:
+        description: 'Set to "true" to actually archive; default is dry-run (false)'
+        required: true
+        default: 'false'
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y jq curl
+
+      - name: Archive repos (dry-run by default)
+        env:
+          OWNER: krsbox
+          TOKEN: ${{ secrets.ARCHIVER_TOKEN }}
+          DO_ARCHIVE: ${{ github.event.inputs.do_archive }}
+        run: |
+          set -euo pipefail
+          per_page=100
+          page=1
+
+          while :; do
+            resp=$(curl -s -H "Authorization: token $TOKEN" \
+              "https://api.github.com/users/$OWNER/repos?per_page=$per_page&page=$page")
+
+            # Extract full_name, archived, fork status
+            repo_lines=$(printf "%s" "$resp" | jq -r '.[] | "\(.full_name)\t\(.archived)\t\(.fork)"')
+
+            # Stop if we got no repos back
+            [ -z "$repo_lines" ] && break
+
+            while IFS=$'\t' read -r full archived fork; do
+              if [ "$archived" = "true" ]; then
+                echo "Skipping already archived: $full"
+                continue
+              fi
+
+              echo "Found: $full (fork=$fork)"
+
+              if [ "$DO_ARCHIVE" = "true" ]; then
+                echo "Archiving $full"
+                curl -s -X PATCH -H "Authorization: token $TOKEN" -H "Content-Type: application/json" \
+                  -d '{"archived":true}' "https://api.github.com/repos/$full" \
+                  | jq -r '.full_name + " -> archived: " + (.archived|tostring)'
+              else
+                echo "[DRY-RUN] would archive: $full"
+              fi
+            done <<< "$repo_lines"
+
+            page=$((page+1))
+          done
